@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Gotas</title>
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gotas">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>💧 Gotas</h1>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <button id="today-btn" title="Ir a hoy">Hoy</button>
+    <button class="icon-btn" id="settings-btn" title="Ajustes">⚙️</button>
+  </div>
+</header>
+
+<main>
+  <div id="carousel"></div>
+</main>
+
+<dialog id="settings">
+  <h2>Ajustes</h2>
+  <label for="start-date-input">Fecha de inicio del tratamiento</label>
+  <input type="date" id="start-date-input">
+
+  <label for="start-dose-input">Primera toma del día 1</label>
+  <select id="start-dose-input">
+    <option value="desayuno">Desayuno</option>
+    <option value="comida">Comida</option>
+    <option value="merienda">Merienda</option>
+    <option value="cena">Cena</option>
+  </select>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:var(--phase-4)"></span>4 veces al día (días 1-4)</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--phase-3)"></span>3 veces al día (días 5-8)</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--phase-2)"></span>2 veces al día (días 9-12)</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--phase-1)"></span>1 vez al día (día 13+)</div>
+  </div>
+
+  <div class="row">
+    <button class="cancel-btn" id="settings-cancel">Cancelar</button>
+    <button class="save-btn" id="settings-save">Guardar</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

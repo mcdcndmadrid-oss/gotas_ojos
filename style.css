@@ -1,0 +1,318 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1720;
+  --card: #182534;
+  --card-muted: #141f2b;
+  --accent: #2563eb;
+  --accent-soft: #1e3a5f;
+  --text: #e8eef5;
+  --text-dim: #8ea2b8;
+  --done: #22c55e;
+  --border: #24344a;
+
+  --phase-4: #f97316;
+  --phase-3: #eab308;
+  --phase-2: #38bdf8;
+  --phase-1: #a78bfa;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: env(safe-area-inset-top, 0) 16px 10px 16px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+header h1 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+}
+
+header .icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 20px;
+  padding: 6px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#today-btn {
+  background: var(--accent-soft);
+  color: var(--text);
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+main {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+#carousel {
+  height: 100%;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 10%;
+  gap: 12px;
+}
+
+#carousel::-webkit-scrollbar { display: none; }
+
+.day-panel {
+  flex: 0 0 80%;
+  width: 80%;
+  scroll-snap-align: center;
+  overflow-y: auto;
+  padding: 20px 12px 40px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.35;
+  transform: scale(0.88);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.day-panel.is-current {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.day-panel.is-neighbor {
+  opacity: 0.55;
+  transform: scale(0.92);
+}
+
+.day-panel .date-label {
+  font-size: 14px;
+  color: var(--text-dim);
+  text-transform: capitalize;
+}
+
+.day-panel .day-number {
+  font-size: 15px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.freq-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0b0d10;
+  background: var(--phase-color, var(--accent-soft));
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.day-panel[data-phase="4"] { --phase-color: var(--phase-4); }
+.day-panel[data-phase="3"] { --phase-color: var(--phase-3); }
+.day-panel[data-phase="2"] { --phase-color: var(--phase-2); }
+.day-panel[data-phase="1"] { --phase-color: var(--phase-1); }
+
+.day-panel[data-phase] .dose-list {
+  border-left: 3px solid var(--phase-color);
+  padding-left: 12px;
+}
+
+.dose-list {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dose-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.dose-card.done {
+  background: var(--card-muted);
+  border-color: var(--done);
+}
+
+.dose-info { display: flex; flex-direction: column; gap: 2px; }
+
+.dose-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dose-time {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.dose-time.done-time {
+  color: var(--done);
+}
+
+.check-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.check-btn.done {
+  background: var(--done);
+  border-color: var(--done);
+  color: white;
+}
+
+.no-doses {
+  color: var(--text-dim);
+  font-size: 14px;
+  text-align: center;
+  margin-top: 40px;
+  max-width: 300px;
+}
+
+.progress {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+dialog#settings {
+  border: none;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  padding: 20px;
+  width: min(320px, 90vw);
+}
+
+dialog#settings::backdrop {
+  background: rgba(0,0,0,0.6);
+}
+
+dialog#settings h2 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+dialog#settings label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+dialog#settings input[type=date] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-muted);
+  color: var(--text);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+dialog#settings .row {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+dialog#settings button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+dialog#settings .cancel-btn {
+  background: transparent;
+  color: var(--text-dim);
+}
+
+dialog#settings .save-btn {
+  background: var(--accent);
+  color: white;
+}
+
+.schedule-summary {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 4px 0 16px 0;
+  line-height: 1.5;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
