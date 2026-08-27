@@ -68,12 +68,23 @@
     return Math.round(diffMs / 86400000) + 1;
   }
 
+  // Los 4 bloques duran 4 "días" cada uno, donde un "día" de bloque va de una
+  // toma al inicio del siguiente bloque cuenta hasta que vuelve a esa misma
+  // franja (p.ej. el bloque de 4 tomas empieza en la comida del día 1 y su
+  // último "día" termina en el desayuno del día 5). Con el inicio en la
+  // comida del día 1, eso se traduce en estos límites de día natural:
+  const END_DAY_4X = 4;   // días 1-4: 4 tomas/día (día 1 sin desayuno)
+  const END_DAY_3X = 8;   // días 5-8: 3 tomas/día (sin merienda)
+  const END_DAY_2X = 12;  // días 9-12: 2 tomas/día (sin merienda ni comida)
+  const END_DAY_1X = 17;  // días 13-17: 1 toma/día (solo desayuno)
+  // día 18 en adelante: tratamiento terminado (40 tomas en total)
+
   function dosesForDayNumber(n) {
-    if (n < 1) return [];
+    if (n < 1 || n > END_DAY_1X) return [];
     let doses;
-    if (n <= 4) doses = DOSES;
-    else if (n <= 8) doses = DOSES.filter(d => d.key !== 'merienda');
-    else if (n <= 12) doses = DOSES.filter(d => d.key === 'desayuno' || d.key === 'cena');
+    if (n <= END_DAY_4X) doses = DOSES;
+    else if (n <= END_DAY_3X) doses = DOSES.filter(d => d.key !== 'merienda');
+    else if (n <= END_DAY_2X) doses = DOSES.filter(d => d.key === 'desayuno' || d.key === 'cena');
     else doses = DOSES.filter(d => d.key === 'desayuno');
 
     if (n === 1) {
@@ -86,18 +97,18 @@
   }
 
   function freqLabel(n) {
-    if (n < 1) return '';
-    if (n <= 4) return '4 veces al día';
-    if (n <= 8) return '3 veces al día';
-    if (n <= 12) return '2 veces al día';
+    if (n < 1 || n > END_DAY_1X) return '';
+    if (n <= END_DAY_4X) return '4 veces al día';
+    if (n <= END_DAY_3X) return '3 veces al día';
+    if (n <= END_DAY_2X) return '2 veces al día';
     return '1 vez al día';
   }
 
   function phaseForDay(n) {
-    if (n < 1) return 0;
-    if (n <= 4) return 4;
-    if (n <= 8) return 3;
-    if (n <= 12) return 2;
+    if (n < 1 || n > END_DAY_1X) return 0;
+    if (n <= END_DAY_4X) return 4;
+    if (n <= END_DAY_3X) return 3;
+    if (n <= END_DAY_2X) return 2;
     return 1;
   }
 
@@ -192,7 +203,7 @@
     dateLabel.textContent = formatDateLabel(d);
     panel.appendChild(dateLabel);
 
-    if (n >= 1) {
+    if (n >= 1 && n <= END_DAY_1X) {
       const dayNum = document.createElement('div');
       dayNum.className = 'day-number';
       dayNum.textContent = `Día ${n}`;
@@ -207,9 +218,11 @@
     if (doses.length === 0) {
       const msg = document.createElement('div');
       msg.className = 'no-doses';
-      msg.textContent = n < 1
-        ? 'El tratamiento todavía no ha empezado.'
-        : 'Sin tomas programadas.';
+      if (n < 1) {
+        msg.textContent = 'El tratamiento todavía no ha empezado.';
+      } else {
+        msg.textContent = '✓ Tratamiento completado (40 tomas en total).';
+      }
       panel.appendChild(msg);
       return;
     }
